@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0f766e">
 <meta name="description" content="로그인·은행 연동 없이 카드사 엑셀과 메모·문자 붙여넣기로 지출을 정리하는 오프라인 가계부">
 <meta property="og:type" content="website">
-<meta property="og:title" content="내 폰만 가계부 — 서버 전송 없는 오프라인 지출 정리">
+<meta property="og:title" content="내 폰만 가계부 — 가계부 내역은 서버로 보내지 않는 지출 정리">
 <meta property="og:description" content="로그인·은행 연동 없이 카드사 엑셀과 메모·문자 붙여넣기로 지출을 정리하는 오프라인 가계부">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📒</text></svg>">
 <title>내 폰만 가계부</title>
@@ -762,7 +762,7 @@ try {
     <div class="brand">
       <div class="brand-line">
         <h1>내 폰만 가계부</h1>
-        <span class="privacy-badge" title="입력한 내용은 이 기기 안에만 저장되고 어디로도 보내지 않아요">🔒 서버 전송 0% · 오프라인 저장</span>
+        <span class="privacy-badge" title="가계부 내역은 이 기기 안에만 저장되고 서버로 보내지 않아요. 방문 통계(Google Analytics)만 익명으로 집계됩니다.">🔒 내역은 기기 안에만 저장 · 방문 통계만 집계</span>
       </div>
       <p class="tagline">로그인·은행 연동 없이 · 엑셀 업로드 &amp; 메모 복붙 자동 정리</p>
     </div>
@@ -780,7 +780,7 @@ try {
 
   <section class="card hero" id="heroCard">
     <h2 class="hero-title">카드값 문자·메모를 붙여넣으면 가계부가 됩니다</h2>
-    <p class="hero-sub">회원가입도 은행 연동도 없어요. 입력한 내역은 <b>이 폰 안에만</b> 저장되고 어디로도 보내지 않습니다.</p>
+    <p class="hero-sub">회원가입도 은행 연동도 없어요. <b>가계부 내역은 서버로 보내지 않습니다.</b> 올린 엑셀과 입력한 내용은 이 폰 안에만 저장되고, 방문 통계만 익명으로 집계돼요.</p>
     <div class="hero-feats">
       <div class="feat">
         <span class="feat-no">①</span>
@@ -970,7 +970,7 @@ try {
     <div class="btnrow">
       <button type="button" class="btn ghost danger" id="resetBtn">전체 초기화</button>
     </div>
-    <p class="hint">내역은 이 브라우저에만 저장돼요. 올린 파일과 입력한 내용은 어디로도 전송되지 않습니다.</p>
+    <p class="hint">내역은 이 브라우저에만 저장돼요. 올린 파일과 입력한 내용은 서버로 보내지 않습니다.</p>
 
     <div class="lock-box">
       <div class="lock-head">
@@ -983,7 +983,7 @@ try {
         <button type="button" class="btn ghost small" id="pinNowBtn" hidden>지금 잠그기</button>
         <button type="button" class="btn ghost danger small" id="pinOffBtn" hidden>잠금 끄기</button>
       </div>
-      <p class="hint">켜 두면 앱을 열 때마다 4자리 숫자를 넣어야 내역이 보여요. 비밀번호는 이 폰에만(뒤섞은 값으로) 저장되고 어디로도 보내지 않아요. 잊으면 되찾을 수 없어요.</p>
+      <p class="hint">켜 두면 앱을 열 때마다 4자리 숫자를 넣어야 내역이 보여요. 비밀번호는 이 폰에만(뒤섞은 값으로) 저장되고 서버로 보내지 않아요. 잊으면 되찾을 수 없어요.</p>
     </div>
   </details>
 

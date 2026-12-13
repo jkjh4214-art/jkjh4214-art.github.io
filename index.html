@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="tldR3Ye_xc5_NdtmMdgGuYQ8KIDD53MluiDKv1t4-3Y" />
 <meta name="naver-site-verification" content="cfa4a30b9a286ac59415d08c323de349792c9cec" />
-<title>리브플랜 — 육아휴직·단축근무 계산기 모음</title>
-<meta name="description" content="리브플랜은 2026년 기준 육아휴직 급여, 6+6 부모육아휴직제, 육아기 근로시간 단축근무 급여를 계산하는 무료 웹 도구 모음입니다. 회원가입 없이 브라우저에서 바로 계산합니다.">
-<meta name="keywords" content="리브플랜, 육아휴직 급여 계산기, 6+6 부모육아휴직제, 육아기 근로시간 단축 급여, 2026 육아휴직">
+<title>리브플랜 — 육아휴직·아이 지원금·가계부 도구 모음</title>
+<meta name="description" content="리브플랜은 2026년 기준 육아휴직 급여, 0~8세 아이 지원금, 매달 가계 기록을 한 곳에서 다루는 무료 웹 도구 모음입니다. 회원가입 없이 브라우저에서 바로 계산하고 기록합니다.">
+<meta name="keywords" content="리브플랜, 육아휴직 급여 계산기, 6+6 부모육아휴직제, 육아기 근로시간 단축 급여, 아이 지원금 계산기, 부모급여, 아동수당, 가계부">
 <meta name="robots" content="index,follow">
 <meta name="author" content="LeavePlan">
 <link rel="canonical" href="https://jkjh4214-art.github.io/">
@@ -14,19 +15,20 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="리브플랜 LeavePlan">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="리브플랜 — 육아휴직·단축근무 계산기 모음">
-<meta property="og:description" content="2026년 기준 육아휴직 급여와 6+6 부모육아휴직제, 육아기 단축근무 급여를 한 화면에서 계산합니다.">
+<meta property="og:title" content="리브플랜 — 육아휴직·아이 지원금·가계부 도구 모음">
+<meta property="og:description" content="육아휴직 급여, 0~8세 아이 지원금, 매달 가계 기록을 한 곳에서. 2026년 기준 무료 웹 도구.">
 <meta property="og:url" content="https://jkjh4214-art.github.io/">
 <meta name="theme-color" content="#1c6e5a">
 <style>
   :root{
-    --bg:#f4f1ea;
+    --bg:#fbf8f2;
     --card:#ffffff;
-    --ink:#1b2a26;
-    --muted:#5d6f69;
+    --ink:#202530;
+    --muted:#5d6a63;
     --accent:#1c6e5a;
     --accent-ink:#ffffff;
-    --line:#e2ddd2;
+    --line:#e8e1d5;
+    --soft:#f4eee4;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -37,6 +39,7 @@
       --accent:#41c39a;
       --accent-ink:#0d1a16;
       --line:#2a323b;
+      --soft:#171b21;
     }
   }
   *{box-sizing:border-box}
@@ -48,35 +51,35 @@
     line-height:1.65;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:720px;margin:0 auto;padding:56px 20px 72px}
-  header h1{
-    font-size:2rem;
-    line-height:1.3;
-    margin:0 0 12px;
-    letter-spacing:-0.02em;
-  }
-  header p.lead{margin:0 0 32px;color:var(--muted);font-size:1.02rem}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 20px 72px}
+  header h1{font-size:2rem;line-height:1.3;margin:0 0 12px;letter-spacing:-0.02em}
+  header p.lead{margin:0 0 34px;color:var(--muted);font-size:1.02rem}
+  .cards{display:grid;gap:14px}
   .card{
     background:var(--card);
     border:1px solid var(--line);
     border-radius:16px;
-    padding:24px;
-    margin-bottom:18px;
+    padding:22px 24px;
   }
-  .card h2{font-size:1.18rem;margin:0 0 8px;letter-spacing:-0.01em}
-  .card p{margin:0 0 18px;color:var(--muted);font-size:.97rem}
+  .card h2{font-size:1.12rem;margin:0 0 6px;letter-spacing:-0.01em}
+  .card p{margin:0 0 16px;color:var(--muted);font-size:.95rem}
+  .tag{
+    display:inline-block;font-size:.7rem;font-weight:700;color:var(--accent);
+    background:var(--soft);border-radius:999px;padding:2px 9px;margin-bottom:8px;
+  }
   .cta{
     display:inline-block;
     background:var(--accent);
     color:var(--accent-ink);
     text-decoration:none;
     font-weight:700;
-    padding:13px 22px;
+    padding:12px 20px;
     border-radius:10px;
-    font-size:1rem;
+    font-size:.95rem;
   }
   .cta:hover{filter:brightness(1.06)}
-  ul.plain{margin:0;padding-left:1.1em;color:var(--muted);font-size:.95rem}
+  .cta.ghost{background:transparent;color:var(--accent);border:1px solid var(--line);margin-left:6px}
+  ul.plain{margin:0;padding-left:1.1em;color:var(--muted);font-size:.94rem}
   ul.plain li{margin:4px 0}
   footer{margin-top:36px;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line);padding-top:18px}
   footer a{color:inherit}
@@ -86,34 +89,49 @@
 <div class="wrap">
   <header>
     <h1>리브플랜</h1>
-    <p class="lead">육아휴직과 육아기 근로시간 단축, 헷갈리는 급여를 2026년 기준으로 한 화면에서 계산하는 무료 웹 도구 모음입니다.</p>
+    <p class="lead">육아휴직, 아이 지원금, 매달 가계까지. 돈이 오가는 일을 2026년 기준으로 한 화면에서 다루는 무료 웹 도구 모음입니다.</p>
   </header>
 
-  <main>
+  <main class="cards">
     <section class="card">
-      <h2>육아휴직 급여 계산기</h2>
+      <span class="tag">아이 지원금</span>
+      <h2>아이플랜 — 0~8세 아이 지원금 타임라인</h2>
+      <p>아이 출생 연월과 보육 형태만 넣으면 부모급여·아동수당·양육수당(현금)과 보육료·유아학비(바우처), 첫만남이용권까지 0~8세 월별로 나옵니다. 아동수당 만 9세 확대도 반영했습니다.</p>
+      <a class="cta" href="/kidsbenefit/">아이플랜 열기</a>
+    </section>
+
+    <section class="card">
+      <span class="tag">육아휴직</span>
+      <h2>리브플랜 — 육아휴직 급여 계산기</h2>
       <p>통상임금과 휴직 개월만 넣으면 월별 급여가 나옵니다. 6+6 부모육아휴직제, 한부모 특례, 부부 배분 비교, 휴직 후 단축근무까지 함께 계산합니다.</p>
       <a class="cta" href="/leaveplan/">리브플랜 계산기 열기</a>
     </section>
 
     <section class="card">
+      <span class="tag">가계 기록</span>
+      <h2>내 폰만 가계부</h2>
+      <p>휴대폰 안에서만 기록하는 가계부. 매달 들어오는 지원금과 나가는 돈을 서버 없이 내 폰에만 남깁니다.</p>
+      <a class="cta" href="/privacy-ledger/">가계부 열기</a>
+    </section>
+
+    <section class="card">
       <h2>이런 걸 계산합니다</h2>
       <ul class="plain">
-        <li>한 사람 육아휴직 — 월별 급여와 원래 월급 대비 비율</li>
-        <li>부부 함께 6+6 — 합산액과 부부 배분 비교</li>
-        <li>육아기 근로시간 단축 — 정부 지원금과 월 총수입</li>
-        <li>휴직 → 단축 플랜 — 18개월 전체 흐름</li>
+        <li>육아휴직 급여 — 월별 급여와 원래 월급 대비 비율</li>
+        <li>부부 함께 6+6 — 합산액과 배분 비교</li>
+        <li>0~8세 아이 지원금 — 현금과 바우처를 나눠서</li>
+        <li>매달 가계 — 들어오는 돈과 나가는 돈</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>개인정보</h2>
-      <p>회원가입도, 서버 전송도 없습니다. 입력한 값은 계산을 위해 브라우저 안에서만 쓰입니다.</p>
+      <p>회원가입도, 서버 전송도 없습니다. 입력한 값은 계산과 기록을 위해 브라우저(휴대폰) 안에서만 쓰입니다.</p>
     </section>
   </main>
 
   <footer>
-    <p>리브플랜 LeavePlan · <a href="/leaveplan/">계산기 바로가기</a> · <a href="/leaveplan/?lang=en">English</a></p>
+    <p>리브플랜 LeavePlan · <a href="/leaveplan/">육아휴직 계산기</a> · <a href="/kidsbenefit/">아이 지원금</a> · <a href="/privacy-ledger/">가계부</a> · <a href="/leaveplan/?lang=en">English</a></p>
   </footer>
 </div>
 </body>

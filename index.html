@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="tldR3Ye_xc5_NdtmMdgGuYQ8KIDD53MluiDKv1t4-3Y" />
 <meta name="naver-site-verification" content="cfa4a30b9a286ac59415d08c323de349792c9cec" />
-<title>리브플랜 — 육아휴직·아이 지원금·가계부 도구 모음</title>
-<meta name="description" content="리브플랜은 2026년 기준 육아휴직 급여, 0~8세 아이 지원금, 매달 가계 기록을 한 곳에서 다루는 무료 웹 도구 모음입니다. 회원가입 없이 브라우저에서 바로 계산하고 기록합니다.">
-<meta name="keywords" content="리브플랜, 육아휴직 급여 계산기, 6+6 부모육아휴직제, 육아기 근로시간 단축 급여, 아이 지원금 계산기, 부모급여, 아동수당, 가계부">
+<title>리브플랜 — 육아휴직·아이 지원금·연말정산 카드·가계부 도구 모음</title>
+<meta name="description" content="리브플랜은 2026년 기준 육아휴직 급여, 0~8세 아이 지원금, 연말정산 신용카드 소득공제, 매달 가계 기록을 한 곳에서 다루는 무료 웹 도구 모음입니다. 회원가입 없이 브라우저에서 바로 계산하고 기록합니다.">
+<meta name="keywords" content="리브플랜, 육아휴직 급여 계산기, 6+6 부모육아휴직제, 육아기 근로시간 단축 급여, 아이 지원금 계산기, 부모급여, 아동수당, 연말정산 카드 소득공제, 신용카드 25% 문턱, 12월 카드 최적화, 가계부">
 <meta name="robots" content="index,follow">
 <meta name="author" content="LeavePlan">
 <link rel="canonical" href="https://jkjh4214-art.github.io/">
@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="리브플랜 LeavePlan">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="리브플랜 — 육아휴직·아이 지원금·가계부 도구 모음">
-<meta property="og:description" content="육아휴직 급여, 0~8세 아이 지원금, 매달 가계 기록을 한 곳에서. 2026년 기준 무료 웹 도구.">
+<meta property="og:title" content="리브플랜 — 육아휴직·아이 지원금·연말정산 카드·가계부 도구 모음">
+<meta property="og:description" content="육아휴직 급여, 0~8세 아이 지원금, 연말정산 카드 공제, 매달 가계 기록을 한 곳에서. 2026년 기준 무료 웹 도구.">
 <meta property="og:url" content="https://jkjh4214-art.github.io/">
 <meta name="theme-color" content="#1c6e5a">
 <style>
@@ -51,7 +51,7 @@
     line-height:1.65;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:760px;margin:0 auto;padding:56px 20px 72px}
+  .wrap{max-width:780px;margin:0 auto;padding:56px 20px 72px}
   header h1{font-size:2rem;line-height:1.3;margin:0 0 12px;letter-spacing:-0.02em}
   header p.lead{margin:0 0 34px;color:var(--muted);font-size:1.02rem}
   .cards{display:grid;gap:14px}
@@ -89,10 +89,17 @@
 <div class="wrap">
   <header>
     <h1>리브플랜</h1>
-    <p class="lead">육아휴직, 아이 지원금, 매달 가계까지. 돈이 오가는 일을 2026년 기준으로 한 화면에서 다루는 무료 웹 도구 모음입니다.</p>
+    <p class="lead">육아휴직, 아이 지원금, 연말정산 카드 공제, 매달 가계까지. 돈이 오가는 일을 2026년 기준으로 한 화면에서 다루는 무료 웹 도구 모음입니다.</p>
   </header>
 
   <main class="cards">
+    <section class="card">
+      <span class="tag">연말정산</span>
+      <h2>카드플랜 — 25% 문턱 &amp; 12월 막차 카드 최적화</h2>
+      <p>총급여와 올해 카드 사용액을 넣으면 25% 문턱까지 남은 금액, 기본한도·추가한도 여유, 12월에 남은 돈을 신용카드와 체크카드·전통시장에 어떻게 나눠 써야 절세가 최대인지, 예상 환급액까지 계산합니다. 2026년 귀속 자녀 한도 가산도 반영했습니다.</p>
+      <a class="cta" href="/yearend-card/">카드플랜 열기</a>
+    </section>
+
     <section class="card">
       <span class="tag">아이 지원금</span>
       <h2>아이플랜 — 0~8세 아이 지원금 타임라인</h2>
@@ -117,6 +124,7 @@
     <section class="card">
       <h2>이런 걸 계산합니다</h2>
       <ul class="plain">
+        <li>연말정산 카드 공제 — 25% 문턱·한도·12월 최적 배분·예상 환급</li>
         <li>육아휴직 급여 — 월별 급여와 원래 월급 대비 비율</li>
         <li>부부 함께 6+6 — 합산액과 배분 비교</li>
         <li>0~8세 아이 지원금 — 현금과 바우처를 나눠서</li>
@@ -131,7 +139,7 @@
   </main>
 
   <footer>
-    <p>리브플랜 LeavePlan · <a href="/leaveplan/">육아휴직 계산기</a> · <a href="/kidsbenefit/">아이 지원금</a> · <a href="/privacy-ledger/">가계부</a> · <a href="/leaveplan/?lang=en">English</a></p>
+    <p>리브플랜 LeavePlan · <a href="/leaveplan/">육아휴직 계산기</a> · <a href="/kidsbenefit/">아이 지원금</a> · <a href="/yearend-card/">연말정산 카드</a> · <a href="/privacy-ledger/">가계부</a> · <a href="/leaveplan/?lang=en">English</a></p>
   </footer>
 </div>
 </body>

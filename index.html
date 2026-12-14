@@ -113,8 +113,9 @@
   .s-steps{list-style:none;margin:6px 0 4px;padding:0;display:flex;flex-wrap:wrap;align-items:stretch;gap:16px}
   .s-steps li{position:relative;flex:1 1 190px;min-width:0}
   .s-steps li+li::before{
-    content:"→";position:absolute;left:-16px;top:50%;transform:translateY(-50%);
-    width:16px;text-align:center;color:var(--accent);font-size:.95rem;font-weight:800;line-height:1;
+    content:"";position:absolute;left:-11px;top:50%;width:6px;height:6px;
+    border-top:2px solid var(--accent);border-right:2px solid var(--accent);
+    transform:translateY(-50%) rotate(45deg);
   }
   .s-step{
     display:block;height:100%;text-decoration:none;color:inherit;
@@ -129,7 +130,11 @@
   @media (max-width:560px){
     .s-steps li{flex:1 1 100%}
     .s-steps{gap:26px}
-    .s-steps li+li::before{content:"↓";left:2px;top:-22px;transform:none;width:auto;text-align:left;font-size:1rem}
+    .s-steps li+li::before{
+      left:10px;top:-20px;width:6px;height:6px;
+      border-top:none;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);
+      transform:rotate(45deg);
+    }
   }
 </style>
 </head>

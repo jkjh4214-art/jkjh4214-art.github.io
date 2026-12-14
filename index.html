@@ -110,11 +110,11 @@
   .scenario h3{margin:0;font-size:1.06rem;letter-spacing:-0.01em}
   .scenario .s-for{font-size:.78rem;font-weight:700;color:var(--accent);background:var(--soft);border-radius:999px;padding:3px 10px}
   .scenario .s-desc{margin:0;color:var(--muted);font-size:.92rem}
-  .s-steps{list-style:none;margin:6px 0 4px;padding:0;display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+  .s-steps{list-style:none;margin:6px 0 4px;padding:0;display:flex;flex-wrap:wrap;align-items:stretch;gap:16px}
   .s-steps li{position:relative;flex:1 1 190px;min-width:0}
   .s-steps li+li::before{
-    content:"→";position:absolute;left:-8px;top:50%;transform:translateY(-50%);
-    color:var(--muted);font-size:.85rem;line-height:1;
+    content:"→";position:absolute;left:-13px;top:50%;transform:translateY(-50%);
+    color:var(--accent);font-size:.9rem;font-weight:700;line-height:1;
   }
   .s-step{
     display:block;height:100%;text-decoration:none;color:inherit;
@@ -128,8 +128,8 @@
   .scenario .s-out{color:var(--muted);font-size:.86rem;margin:2px 0 0}
   @media (max-width:560px){
     .s-steps li{flex:1 1 100%}
-    .s-steps li+li::before{content:"↓";left:14px;top:-13px;transform:none}
-    .s-steps li+li{padding-top:4px}
+    .s-steps{gap:26px}
+    .s-steps li+li::before{content:"↓";left:16px;top:-20px;transform:none}
   }
 </style>
 </head>

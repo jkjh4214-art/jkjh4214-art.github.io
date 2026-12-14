@@ -91,6 +91,46 @@
   ul.plain li{margin:4px 0}
   footer{margin-top:36px;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line);padding-top:18px}
   footer a{color:inherit}
+
+  /* ── 상황별 시나리오 ── */
+  .scenarios{margin:0 0 8px}
+  .scenarios .sec-head{margin:0 0 6px;font-size:1.32rem;letter-spacing:-0.01em}
+  .scenarios .sec-lead{margin:0 0 18px;color:var(--muted);font-size:.95rem}
+  .scenario-grid{display:grid;gap:14px}
+  .scenario{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;
+  }
+  .scenario .s-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .scenario .s-no{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:28px;height:28px;border-radius:9px;background:var(--accent);color:var(--accent-ink);
+    font-size:.9rem;font-weight:800;flex:none;
+  }
+  .scenario h3{margin:0;font-size:1.06rem;letter-spacing:-0.01em}
+  .scenario .s-for{font-size:.78rem;font-weight:700;color:var(--accent);background:var(--soft);border-radius:999px;padding:3px 10px}
+  .scenario .s-desc{margin:0;color:var(--muted);font-size:.92rem}
+  .s-steps{list-style:none;margin:6px 0 4px;padding:0;display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+  .s-steps li{position:relative;flex:1 1 190px;min-width:0}
+  .s-steps li+li::before{
+    content:"→";position:absolute;left:-8px;top:50%;transform:translateY(-50%);
+    color:var(--muted);font-size:.85rem;line-height:1;
+  }
+  .s-step{
+    display:block;height:100%;text-decoration:none;color:inherit;
+    border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--soft);
+  }
+  .s-step:hover{border-color:var(--accent)}
+  .s-step .s-step-tag{display:block;font-size:.72rem;font-weight:700;color:var(--accent);margin-bottom:2px}
+  .s-step b{display:block;font-size:.95rem;letter-spacing:-0.01em}
+  .s-step span.s-step-desc{display:block;margin-top:3px;color:var(--muted);font-size:.84rem;line-height:1.5}
+  .scenario .s-cta{align-self:flex-start;margin-top:6px}
+  .scenario .s-out{color:var(--muted);font-size:.86rem;margin:2px 0 0}
+  @media (max-width:560px){
+    .s-steps li{flex:1 1 100%}
+    .s-steps li+li::before{content:"↓";left:14px;top:-13px;transform:none}
+    .s-steps li+li{padding-top:4px}
+  }
 </style>
 </head>
 <body>
@@ -100,7 +140,96 @@
     <p class="lead">육아휴직, 아이 지원금, 연말정산 카드 공제와 월세 세액공제, 파킹통장 금리, 매달 가계까지. 돈이 오가는 일을 2026년 기준으로 한 화면에서 다루는 무료 웹 도구 모음입니다.</p>
   </header>
 
-  <main class="cards">
+  <main>
+    <section class="scenarios" aria-labelledby="scenarios-title">
+      <h2 class="sec-head" id="scenarios-title">상황별 시나리오 — 순서대로 이어서</h2>
+      <p class="sec-lead">한 번에 끝나지 않는 돈 문제는 순서가 있습니다. 지금 상황을 고르면 필요한 도구를 차례로 계산해, 앞 계산의 숫자를 들고 다음 계산으로 넘어갈 수 있습니다.</p>
+      <div class="scenario-grid">
+
+        <article class="scenario" id="scenario-birth">
+          <div class="s-top">
+            <span class="s-no" aria-hidden="true">1</span>
+            <h3>출산·육아휴직 자금 플랜</h3>
+            <span class="s-for">아이 낳고 쉬는 동안</span>
+          </div>
+          <p class="s-desc">휴직 급여로 버티는 동안 아이 지원금이 들어오고, 배우자 소득이 줄면 건강보험 피부양자 자격도 함께 흔들립니다. 세 가지를 같은 조건으로 이어서 확인하세요.</p>
+          <ol class="s-steps">
+            <li><a class="s-step" href="/leaveplan/">
+              <span class="s-step-tag">1단계 · 리브플랜</span>
+              <b>육아휴직 급여</b>
+              <span class="s-step-desc">통상임금과 휴직 개월로 월별 급여, 6+6 부부 배분, 휴직 후 단축근무까지</span>
+            </a></li>
+            <li><a class="s-step" href="/kidsbenefit/">
+              <span class="s-step-tag">2단계 · 아이플랜</span>
+              <b>0~8세 지원금</b>
+              <span class="s-step-desc">부모급여·아동수당·보육료를 출생 연월과 보육 형태로 월별 타임라인</span>
+            </a></li>
+            <li><a class="s-step" href="/health-plan/">
+              <span class="s-step-tag">3단계 · 건보플랜</span>
+              <b>피부양자·지역건보</b>
+              <span class="s-step-desc">소득이 줄어든 배우자·부모가 피부양자로 남을 수 있는지, 탈락하면 월 보험료</span>
+            </a></li>
+          </ol>
+          <p class="s-out">이 순서로 보면 <b>휴직 중 현금흐름</b>과 <b>건강보험료 부담</b>이 한 표에 정리됩니다.</p>
+          <a class="cta s-cta" href="/leaveplan/">리브플랜부터 시작</a>
+        </article>
+
+        <article class="scenario" id="scenario-yearend">
+          <div class="s-top">
+            <span class="s-no" aria-hidden="true">2</span>
+            <h3>연말정산·절세 플랜</h3>
+            <span class="s-for">12월 막차와 1월 정산</span>
+          </div>
+          <p class="s-desc">카드 25% 문턱을 넘겼는지 보고 남은 12월 지출을 어디로 보낼지 정한 다음, 월세를 세액공제로 받을지 현금영수증 소득공제로 돌릴지 비교합니다.</p>
+          <ol class="s-steps">
+            <li><a class="s-step" href="/yearend-card/">
+              <span class="s-step-tag">1단계 · 카드플랜</span>
+              <b>신용·체크카드 25% 문턱</b>
+              <span class="s-step-desc">문턱까지 남은 금액, 한도 여유, 12월 최적 배분과 예상 환급</span>
+            </a></li>
+            <li><a class="s-step" href="/rent-plan/">
+              <span class="s-step-tag">2단계 · 월세플랜</span>
+              <b>월세 세액공제 vs 현금영수증</b>
+              <span class="s-step-desc">요건 판정, 1,000만원 한도, 주말부부 합산, 유리한 쪽 실질 환급액</span>
+            </a></li>
+          </ol>
+          <p class="s-out">카드 공제와 월세 공제는 <b>같은 해 총급여</b>를 기준으로 하니, 두 계산의 총급여를 같게 넣어야 비교가 맞습니다.</p>
+          <a class="cta s-cta" href="/yearend-card/">카드플랜부터 시작</a>
+        </article>
+
+        <article class="scenario" id="scenario-leave">
+          <div class="s-top">
+            <span class="s-no" aria-hidden="true">3</span>
+            <h3>퇴사·이직·자산관리 플랜</h3>
+            <span class="s-for">직장을 옮기거나 그만둘 때</span>
+          </div>
+          <p class="s-desc">직장 건강보험이 끝나면 보험료가 갑자기 오르고, 받은 목돈은 어디에 두느냐에 따라 이자가 두 배 넘게 갈립니다. 세 단계로 정리하세요.</p>
+          <ol class="s-steps">
+            <li><a class="s-step" href="/health-plan/">
+              <span class="s-step-tag">1단계 · 건보플랜</span>
+              <b>피부양자·임의계속 비교</b>
+              <span class="s-step-desc">피부양자로 남을 수 있는지, 지역가입자와 임의계속가입(최대 36개월) 중 어느 쪽이 싼지</span>
+            </a></li>
+            <li><a class="s-step" href="/parking-compare/">
+              <span class="s-step-tag">2단계 · 금리플랜</span>
+              <b>목돈 파킹통장 쪼개기</b>
+              <span class="s-step-desc">구간별 한도에 나눠 담을 때와 한 통장에 몰아넣을 때의 세후 이자 차이</span>
+            </a></li>
+            <li><a class="s-step" href="/rent-plan/">
+              <span class="s-step-tag">3단계 · 월세플랜</span>
+              <b>주거비 세제 체크</b>
+              <span class="s-step-desc">이사·전세를 옮겼다면 월세 세액공제 요건과 현금영수증 비교</span>
+            </a></li>
+          </ol>
+          <p class="s-out">퇴직 후 첫 고지서 전에 <b>건보료</b>를, 목돈이 들어온 주에 <b>금리</b>를 확인하면 순서가 맞습니다.</p>
+          <a class="cta s-cta" href="/health-plan/">건보플랜부터 시작</a>
+        </article>
+
+      </div>
+    </section>
+
+    <h2 class="sec-head" style="margin:34px 0 12px;font-size:1.22rem">도구 7종</h2>
+    <div class="cards">
     <section class="card">
       <span class="tag">연말정산</span>
       <h2>카드플랜 — 25% 문턱 &amp; 12월 막차 카드 최적화</h2>
@@ -149,8 +278,9 @@
       <p>휴대폰 안에서만 기록하는 가계부. 매달 들어오는 지원금과 나가는 돈을 서버로 보내지 않고 내 폰에만 남깁니다.</p>
       <a class="cta" href="/privacy-ledger/">가계부 열기</a>
     </section>
+    </div>
 
-    <section class="card">
+    <section class="card" style="margin-top:14px">
       <h2>이런 걸 계산합니다</h2>
       <ul class="plain">
         <li>연말정산 카드 공제 — 25% 문턱·한도·12월 최적 배분·예상 환급</li>
@@ -164,7 +294,7 @@
       </ul>
     </section>
 
-    <section class="card">
+    <section class="card" style="margin-top:14px">
       <h2>개인정보</h2>
       <p>회원가입 없이, 입력 내용 서버 전송도 없습니다. 입력한 값은 계산과 기록을 위해 브라우저(휴대폰) 안에서만 쓰이며, 익명 방문 통계만 집계합니다.</p>
     </section>

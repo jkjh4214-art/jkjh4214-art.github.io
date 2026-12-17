@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jkjh4214-art.github.io/privacy-ledger/sitemap.xml
+Sitemap: https://jkjh4214-art.github.io/sitemap.xml
